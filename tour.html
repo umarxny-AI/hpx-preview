@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature tour | Handyman ProJEX Corp. website preview</title>
+<meta name="description" content="A walk through everything in the Handyman ProJEX Corp. website preview: both audiences, the forms, the proof, the design, and how the site is set up for Google and AI answers.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { padding-bottom: 0; }
+  .tour-top { background: var(--ink); color: var(--on-ink); }
+  .tour-top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; font-size: .9375rem; font-weight: 600; }
+  .tour-top a { color: var(--canary); font-weight: 700; text-decoration: none; padding: .5rem 0; }
+  .tour-top a:hover { text-decoration: underline; }
+  .tour-head .lede { max-width: 46ch; }
+  .tour-head .facts { max-width: 44rem; }
+  .tour-head .facts dd { font: 900 2.25rem/1 var(--f-display); }
+  .key { display: flex; flex-wrap: wrap; gap: .6rem 1.75rem; margin-top: 2rem; font-weight: 600; }
+  .key span { display: inline-flex; align-items: center; gap: .6rem; }
+  .tag { display: inline-block; vertical-align: .12em; margin-left: .5rem; padding: .2rem .45rem .18rem; border: 1.5px solid var(--ink); border-radius: 3px; font: 700 .6875rem/1 var(--f-text); text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; }
+  .tag-in { background: var(--red); border-color: var(--red); color: #fff; }
+  .tag-launch { background: var(--canary); color: var(--canary-ink); }
+  .lines .chk.open::after { display: none; }
+  .lines .see { grid-column: 2; margin-top: .45rem; font-weight: 700; width: fit-content; }
+  .lines .see:hover { color: var(--red); }
+  .tour h2 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem); }
+  .tour .split-head p { font-size: 1.0625rem; }
+  .fam .what { grid-column: 1; color: var(--ink-2); margin-top: .75rem; max-width: 30ch; }
+  .fam-head { min-width: 0; }
+  .honest { margin-top: 2.5rem; padding: 1.1rem 1.25rem 1.2rem; border: 2px solid var(--ink); background: var(--sheet); font-size: 1.125rem; font-weight: 500; max-width: 60rem; }
+  .needs { columns: 1; }
+  .tour-foot { background: var(--ink); color: var(--on-ink-2); padding: 2rem 0 2.25rem; font-size: .9375rem; }
+  .tour-foot b { color: var(--on-ink); }
+  @media (min-width: 62rem) { .tour .tasks { grid-template-columns: 1fr; } }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="tour">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="tour-top">
+  <div class="wrap">
+    <span>Feature tour</span>
+    <a href="index.html">Open the preview</a>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="page-head tour-head">
+  <div class="wrap">
+    <h1>Everything in your new site.</h1>
+    <p class="lede">A walk through what is in the preview today, and what is set up when the site goes live. Tap any "See it" link to open that part.</p>
+    <dl class="facts">
+      <div><dt>Pages</dt><dd>14</dd></div>
+      <div><dt>Audiences</dt><dd>2</dd></div>
+      <div><dt>Intake forms</dt><dd>2</dd></div>
+      <div><dt>Trades, searchable</dt><dd>21</dd></div>
+    </dl>
+    <p class="key">
+      <span><i class="tag tag-in">In the preview</i> Built. You can open it now.</span>
+      <span><i class="tag tag-launch">At launch</i> Set up when the site goes live.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ 1. TWO AUDIENCES ============ -->
+<section class="band band-tight">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2>One site, two front doors.</h2>
+      <p>Facility teams and homeowners want different things, so each gets its own side, its own words and its own form.</p>
+    </div>
+    <ul class="lines">
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Commercial side <i class="tag tag-in">In the preview</i></h3>
+        <p>For facility and property teams: services, 21 trades, how a work order moves, the 24/7 line and the vendor file.</p>
+        <a class="see" href="index.html">See it</a>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Home and small business side <i class="tag tag-in">In the preview</i></h3>
+        <p>For houses, shops and small offices: what you fix, how it works, the towns you cover, and its own About and Contact pages.</p>
+        <a class="see" href="homes.html">See it</a>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>A switch on every page <i class="tag tag-in">In the preview</i></h3>
+        <p>Two tabs in the top bar, and two sheets under the home page hero, so nobody is stuck on the wrong side.</p>
+        <a class="see" href="index.html#doorsTitle">See it</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 2. INTAKE ============ -->
+<section class="band band-rule band-tight">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2>Getting the job in.</h2>
+      <p>Every page has a way to send work or call, without scrolling to find it.</p>
+    </div>
+    <ul class="lines">
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Work order form <i class="tag tag-in">In the preview</i></h3>
+        <p>Company, site or store number, trade, priority, PO or work order number, not-to-exceed amount and photos. It checks the entries and confirms with a summary.</p>
+        <a class="see" href="work-order.html">See it</a>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Estimate request form <i class="tag tag-in">In the preview</i></h3>
+        <p>Name, town, property type, the repair list and photos, in plain words for a homeowner.</p>
+        <a class="see" href="estimate.html">See it</a>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>24/7 emergency page <i class="tag tag-in">In the preview</i></h3>
+        <p>One number in very large type, tap to call, and the four things to tell us when you do.</p>
+        <a class="see" href="emergency.html">See it</a>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Call and submit bar on phones <i class="tag tag-in">In the preview</i></h3>
+        <p>Fixed to the bottom of the screen on every page. It changes to "Request an estimate" on the home side.</p>
+      </li>
+      <li>
+        <span class="chk open" aria-hidden="true"></span>
+        <h3>Forms delivered to your inbox and QuoteIQ <i class="tag tag-launch">At launch</i></h3>
+        <p>Work orders and estimate requests arrive at WorkOrders@ and in your QuoteIQ account, so nothing is retyped.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 3. PROOF ============ -->
+<section class="band band-rule band-tight">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2>Proof and paperwork.</h2>
+      <p>What a buyer checks before the first job, laid out so it can be found in seconds.</p>
+    </div>
+    <ul class="lines">
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Trades finder <i class="tag tag-in">In the preview</i></h3>
+        <p>Type "drain" or "striping" and the list answers at once. Each trade also says what it covers.</p>
+        <a class="see" href="trades.html">See it</a>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Before and after slider <i class="tag tag-in">In the preview</i></h3>
+        <p>Drag to compare. Ready for your own job photos.</p>
+        <a class="see" href="how-it-works.html">See it</a>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>How a work order moves <i class="tag tag-in">In the preview</i></h3>
+        <p>Five steps from received to closed, with the photos and the signed sheet.</p>
+        <a class="see" href="how-it-works.html">See it</a>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Vendor file page <i class="tag tag-in">In the preview</i></h3>
+        <p>Legal name, office, contacts, insurance certificate and W-9 on request, in one place for a vendor application.</p>
+        <a class="see" href="vendor.html">See it</a>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Google rating on the page <i class="tag tag-in">In the preview</i></h3>
+        <p>Your 5.0 rating is shown beside the facts on both sides.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 4. DESIGN ============ -->
+<section class="band band-rule band-tight">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2>Look and feel.</h2>
+      <p>The site is designed as a work order: ruled fields, typed entries and a red stamp, in the colours of your logo.</p>
+    </div>
+    <ul class="lines">
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>A work order that fills itself in <i class="tag tag-in">In the preview</i></h3>
+        <p>On the home page a sample job is typed, checked off and stamped Closed. The home side does the same with an estimate.</p>
+        <a class="see" href="index.html">See it</a>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>3D and motion <i class="tag tag-in">In the preview</i></h3>
+        <p>The three sheets stack and come apart as you scroll, a saw blade from your logo turns behind them, headlines build in word by word, and a band of trades runs across the page.</p>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Made for the phone first <i class="tag tag-in">In the preview</i></h3>
+        <p>Every page was checked at phone and desktop width. Phone numbers and email addresses are tap-to-use.</p>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Easy to use for everyone <i class="tag tag-in">In the preview</i></h3>
+        <p>Works by keyboard, shows where the focus is, describes every photo in words, and switches the motion off for visitors who ask their device for less.</p>
+      </li>
+      <li>
+        <span class="chk" aria-hidden="true"></span>
+        <h3>Light and quick <i class="tag tag-in">In the preview</i></h3>
+        <p>Plain pages with no page builder and no plug-ins to slow them down or go out of date.</p>
+      </li>
+      <li>
+        <span class="chk open" aria-hidden="true"></span>
+        <h3>Your own job photos <i class="tag tag-launch">At launch</i></h3>
+        <p>The photos in the preview hold the place for real before and after pairs from your jobs.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 5. SEARCH AND AI ============ -->
+<section class="page-head">
+  <div class="wrap">
+    <h2>Found on Google, and in AI answers.</h2>
+    <p class="lede">People now find a contractor four ways. The site is set up for each of them.</p>
+  </div>
+</section>
+
+<section class="band band-tight">
+  <div class="wrap fam-list">
+
+    <article class="fam">
+      <div class="fam-head">
+        <h2>SEO</h2>
+        <p class="what">Search engine optimisation. Showing up when someone types a search into Google or Bing.</p>
+      </div>
+      <dl>
+        <div><dt>A page for each thing people search <i class="tag tag-in">In the preview</i></dt><dd>Services, trades, emergency, vendor onboarding and home repairs each have their own page and their own headline.</dd></div>
+        <div><dt>Titles and descriptions <i class="tag tag-in">In the preview</i></dt><dd>Every page has its own, written with the service and the place in them.</dd></div>
+        <div><dt>Clean structure <i class="tag tag-in">In the preview</i></dt><dd>One main headline per page, headings in order, and real text in place of text inside images.</dd></div>
+        <div><dt>Old addresses carried over <i class="tag tag-launch">At launch</i></dt><dd>Each address on today's site is pointed to its new page, so existing links and rankings follow.</dd></div>
+        <div><dt>Sitemap and Search Console <i class="tag tag-launch">At launch</i></dt><dd>Google is given the list of pages, and you can see which searches bring visitors.</dd></div>
+      </dl>
+    </article>
+
+    <article class="fam">
+      <div class="fam-head">
+        <h2>Local</h2>
+        <p class="what">Google Maps and "near me" searches. Showing up for people in your towns.</p>
+      </div>
+      <dl>
+        <div><dt>Towns named on the page <i class="tag tag-in">In the preview</i></dt><dd>The home side lists the towns you cover in text that Google can read.</dd></div>
+        <div><dt>Name, address and phone as text <i class="tag tag-in">In the preview</i></dt><dd>The same details on every page, in the footer and on the contact pages.</dd></div>
+        <div><dt>Google Business Profile <i class="tag tag-launch">At launch</i></dt><dd>The profile is claimed, linked to the site, and matched to it on name, address, phone and hours.</dd></div>
+        <div><dt>Review requests <i class="tag tag-launch">At launch</i></dt><dd>Customers are asked for a Google review when a job closes, through QuoteIQ.</dd></div>
+      </dl>
+    </article>
+
+    <article class="fam">
+      <div class="fam-head">
+        <h2>GEO</h2>
+        <p class="what">Generative engine optimisation. Being named when someone asks ChatGPT, Gemini or Perplexity who to call.</p>
+      </div>
+      <dl>
+        <div><dt>Facts stated plainly <i class="tag tag-in">In the preview</i></dt><dd>What you do, where, for whom and how to reach you are written as short, direct sentences an AI can quote.</dd></div>
+        <div><dt>Specifics an AI can match <i class="tag tag-in">In the preview</i></dt><dd>21 named trades with what each covers, so a question about "VCT repair" or "parking lot striping" finds an exact answer.</dd></div>
+        <div><dt>Business details in machine-readable form <i class="tag tag-launch">At launch</i></dt><dd>The site carries a labelled record of the business, its services, area and hours that AI tools and search engines read directly.</dd></div>
+        <div><dt>The same facts everywhere <i class="tag tag-launch">At launch</i></dt><dd>Site, Google profile and Facebook say the same thing, which is what AI tools check before they name a business.</dd></div>
+        <div><dt>Open to AI readers <i class="tag tag-launch">At launch</i></dt><dd>The site allows the AI services to read it, and gives them a short plain-text summary of the business.</dd></div>
+      </dl>
+    </article>
+
+    <article class="fam">
+      <div class="fam-head">
+        <h2>AIO</h2>
+        <p class="what">AI Overviews. The answer box Google now writes at the top of many searches.</p>
+      </div>
+      <dl>
+        <div><dt>Headlines that answer a question <i class="tag tag-in">In the preview</i></dt><dd>"Do you cover it?", "How a work order moves", "What we fix": each section answers one thing a buyer asks.</dd></div>
+        <div><dt>Steps and lists <i class="tag tag-in">In the preview</i></dt><dd>Processes are numbered and services are listed, the two shapes Google lifts into an overview most easily.</dd></div>
+        <div><dt>Common questions, answered <i class="tag tag-launch">At launch</i></dt><dd>A short set of real customer questions with two-line answers, marked so Google can show them.</dd></div>
+        <div><dt>Visitor numbers you can see <i class="tag tag-launch">At launch</i></dt><dd>Analytics show how many people arrive, from where, and how many send a work order or call.</dd></div>
+      </dl>
+    </article>
+
+  </div>
+  <div class="wrap">
+    <p class="honest">Nobody can promise a position on Google or a mention in an AI answer. What the site does is give both the clearest possible facts about your business, in the form they read best.</p>
+  </div>
+</section>
+
+<!-- ============ 6. WHAT WE NEED ============ -->
+<section class="band band-ink band-tight">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2>What we need from you.</h2>
+      <p>These turn the preview into your site.</p>
+    </div>
+    <ul class="tasks">
+      <li>Your read of the wording for the services, the 21 trades and the home repairs</li>
+      <li>The towns and counties you cover, and your office hours</li>
+      <li>Whether you want homeowner and small business jobs through the site</li>
+      <li>Before and after photos from real jobs</li>
+      <li>Insurance and licence details that can be shown or sent on request</li>
+      <li>Your QuoteIQ sign-in, so the forms can be connected</li>
+      <li>An invite to the current website and the Google Business Profile</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Open the preview.</h2>
+    <div class="cta-row">
+      <a class="btn btn-red" href="index.html">Commercial side
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-ink" href="homes.html">Home and small business side</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="tour-foot">
+  <div class="wrap">
+    <p><b>Prepared for Handyman ProJEX Corp. by ConsultingSide.</b> 28 November 2026. Design preview: the forms do not send yet, and the wording and photos are drafts for your review.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
