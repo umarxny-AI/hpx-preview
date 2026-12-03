@@ -361,12 +361,13 @@
       <p class="intake-alt">Emergency? Call <a href="tel:+16319232323">(631) 923-2323</a>, any hour.</p>
     </div>
 
-    <form class="wo" id="woForm" novalidate>
+    <form class="wo" id="woForm" novalidate data-quoteiq="work-order">
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website_url" tabindex="-1" autocomplete="off"></label>
       <fieldset>
         <legend>Who is sending</legend>
         <div class="row">
           <label class="fld"><span>Company</span><input name="company" autocomplete="organization" required></label>
-          <label class="fld"><span>Your name</span><input name="name" autocomplete="name" required></label>
+          <label class="fld"><span>Full name</span><input name="name" autocomplete="name" required></label>
         </div>
         <div class="row">
           <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
@@ -422,7 +423,7 @@
       <div class="stamp stamp-in"><span>Received</span></div>
       <h3>Work order received.</h3>
       <dl id="woSummary"></dl>
-      <p class="wo-done-note">This is a design preview, so nothing was sent.</p>
+      <p class="wo-done-note">Your work order is with our office. We will confirm a time window.</p>
       <button class="btn btn-line" type="button" id="woAgain">Send another</button>
     </div>
   </div>

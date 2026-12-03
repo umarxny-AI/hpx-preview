@@ -595,3 +595,7 @@ dt { font: 600 .75rem/1.2 var(--f-text); text-transform: uppercase; letter-spaci
 .towns li::after { content: ""; position: absolute; right: .42em; top: 50%; width: .26em; height: .26em; translate: 0 -50%; background: var(--red); }
 .towns li:last-child::after { display: none; }
 .towns + .aside { font-size: 1.125rem; }
+
+/* spam trap for the QuoteIQ forms: off-screen, never filled by people */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.btn[disabled] { opacity: .65; cursor: progress; }

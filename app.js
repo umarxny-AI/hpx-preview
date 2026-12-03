@@ -86,7 +86,57 @@
   const range = $('#ba .ba-range');
   range?.addEventListener('input', () => ba.style.setProperty('--pos', range.value + '%'));
 
-  // ---- work order form (preview only: nothing is sent)
+  // ---- intake forms: sent straight to QuoteIQ (no key or server needed; see 03-Design/QuoteIQ-Form-Integration.md)
+  const QIQ = {
+    company: 'WEuWWt5xoJTn02OBwZiC7rsuJgd2',
+    channel: 'sYeLNM3p3DPEFytMGbfw',
+    submit: 'https://us-central1-quoteiq-2.cloudfunctions.net/submitFormV2Public',
+    upload: 'https://us-central1-quoteiq-2.cloudfunctions.net/uploadFormV2Photo',
+    forms: {
+      'work-order': {
+        id: 'mcp-form-cd540d3c88c28ca5654fec3f240ac62f285c688e',
+        map: { company: 'company', name: 'name', phone: 'phone', email: 'email', site: 'site', trade: 'trade',
+          priority: 'priority', ref: 'po_number', nte: 'not_to_exceed', scope: 'scope', window: 'preferred_window' },
+      },
+      estimate: {
+        id: 'mcp-form-6d9463c562773437b5fa18a71d2b747c03149159',
+        map: { name: 'name', phone: 'phone', email: 'email', town: 'town', property: 'property',
+          reply: 'reply_by', list: 'repair_list', days: 'best_days' },
+      },
+    },
+  };
+  const toBase64 = file => new Promise((ok, fail) => {
+    const r = new FileReader();
+    r.onload = () => ok(String(r.result).split(',')[1]);
+    r.onerror = fail;
+    r.readAsDataURL(file);
+  });
+  const postJSON = async (url, body) => {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error((json.errors || []).join(', ') || json.error?.message || `HTTP ${res.status}`);
+    return json;
+  };
+  const sendToQuoteIQ = async (kind, d, files) => {
+    const cfg = QIQ.forms[kind];
+    const data = {};
+    for (const [field, id] of Object.entries(cfg.map)) {
+      const v = String(d.get(field) ?? '').trim();
+      if (v) data[id] = v;
+    }
+    const urls = [];
+    for (const file of [...files].slice(0, 10)) {
+      const r = await postJSON(QIQ.upload, { data: { form_id: cfg.id, user_id: QIQ.company, company_id: QIQ.company,
+        field_id: 'photos', filename: file.name, data_base64: await toBase64(file) } });
+      if (r.result?.url) urls.push(r.result.url);
+    }
+    if (urls.length) data.photos = urls;
+    const out = await postJSON(QIQ.submit, { form_id: cfg.id, user_id: QIQ.company, company_id: QIQ.company,
+      channel_id: QIQ.channel, _hp: String(d.get('website_url') ?? ''), data });
+    if (out.success === false) throw new Error((out.errors || []).join(', ') || 'Not accepted');
+    return out;
+  };
+
   const form = $('#woForm');
   const done = $('#woDone');
   const err = $('#woError');
@@ -100,8 +150,9 @@
 
   form?.addEventListener('input', e => e.target.closest('.fld')?.classList.remove('bad'));
 
-  form?.addEventListener('submit', e => {
+  form?.addEventListener('submit', async e => {
     e.preventDefault();
+    if (form.dataset.busy) return;
     const bad = $$('[required]', form).filter(el => !el.checkValidity());
     $$('.fld.bad', form).forEach(f => f.classList.remove('bad'));
     if (bad.length) {
@@ -117,6 +168,27 @@
     }
     err.hidden = true;
     const d = new FormData(form);
+    const kind = form.dataset.quoteiq;
+    if (kind && QIQ.forms[kind]) {
+      const btn = $('button[type=submit]', form);
+      const label = btn.firstChild.textContent;
+      form.dataset.busy = '1';
+      btn.disabled = true;
+      btn.firstChild.textContent = photos.files.length ? 'Sending photos… ' : 'Sending… ';
+      try {
+        await sendToQuoteIQ(kind, d, photos.files);
+      } catch (x) {
+        err.textContent = 'Sorry, that did not go through. Please try again, or call (631) 923-2323.';
+        err.hidden = false;
+        btn.disabled = false;
+        btn.firstChild.textContent = label;
+        delete form.dataset.busy;
+        return;
+      }
+      btn.disabled = false;
+      btn.firstChild.textContent = label;
+      delete form.dataset.busy;
+    }
     // a form can name its own summary rows: data-rows="Label:field,Label:field"
     const spec = form.dataset.rows
       ? form.dataset.rows.split(',').map(p => p.split(':'))
